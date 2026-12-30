@@ -1,0 +1,39 @@
+# yam_kinesthetic_teaching
+
+A 3D-printed teaching handle for the I2RT YAM Ultra arm with the linear 4310 gripper. It bolts onto the gripper so you can guide the arm by hand. Its trigger turns a DYNAMIXEL XL330-M077-T, which is read to command the gripper opening.
+
+Version: handle v6, bracket revision d (2026-12-30).
+
+## What is here
+
+| Folder | Contents |
+|---|---|
+| `print/` | The five parts as STL, already in print orientation (mm), and `PRINT_SETTINGS.md` with the slicer settings, quantities and screws |
+| `urdf/` | `yam_ultra_handle.urdf` and its meshes (metres), for simulation |
+
+## Printing
+
+Follow [print/PRINT_SETTINGS.md](print/PRINT_SETTINGS.md). Print one bracket first and test-fit it on the gripper before printing the rest.
+
+## Simulation
+
+[urdf/yam_ultra_handle.urdf](urdf/yam_ultra_handle.urdf) models the assembled handle as one rigid link, `teaching_handle`, fixed to a link named `gripper`. That is the `gripper` link of I2RT's YAM URDFs, with the same frame, so the handle needs no offset.
+
+To put the handle on a robot:
+
+1. Copy the `teaching_handle_mount` joint and the `teaching_handle` link from the file into your robot's URDF.
+2. Copy `urdf/meshes/` next to that URDF.
+
+What the model contains:
+
+- **Visual:** the four printed parts in their assembled positions.
+- **Collision:** the grip halves and the trigger as meshes (simulators use their convex hulls), the bracket as six boxes.
+- **Mass:** 0.20 kg, estimated from the print settings (PETG) plus the servo and the screws.
+- **Trigger:** fixed at its rest position.
+
+The file loads in MuJoCo 3.8 (attached to I2RT's `yam_ultra` v2 URDF) and in Newton. Its collision shapes stay at least 2.5 mm clear of the fingers over the whole jaw stroke.
+
+## Not verified
+
+- The revision d bracket has not been test-fitted on a gripper yet.
+- The mass and inertia are estimates. The handle has not been weighed.

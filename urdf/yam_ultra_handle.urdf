@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<!--
+  YAM Ultra teaching handle (v6, bracket revision d) as one rigid body.
+
+  The root link `gripper` is the `gripper` link of I2RT's arm and gripper URDFs: same origin, same
+  axes (x = jaw stroke, y = down toward the handle, z = approach). To put the handle on a robot, copy
+  the joint and the `teaching_handle` link below into the robot's URDF and copy meshes/ next to it.
+
+  Meshes are in metres, in the `gripper` frame. The trigger is fixed at its rest position.
+  Mass and inertia are estimated from the print settings (PETG) plus the XL330 servo and the screws,
+  not weighed: weigh your handle and correct the mass if it matters.
+-->
+<robot name="yam_ultra_handle">
+  <material name="printed_blue"><color rgba="0.15 0.30 0.85 1"/></material>
+
+  <link name="gripper"/>
+
+  <joint name="teaching_handle_mount" type="fixed">
+    <parent link="gripper"/>
+    <child link="teaching_handle"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="teaching_handle">
+    <inertial>
+      <origin xyz="0.00036 0.06945 0.04065" rpy="0 0 0"/>
+      <mass value="0.2019"/>
+      <inertia ixx="4.2392e-04" ixy="-1.2972e-06" ixz="-2.8556e-07" iyy="1.3272e-04" iyz="1.6704e-05" izz="5.0023e-04"/>
+    </inertial>
+
+    <visual>
+      <geometry><mesh filename="meshes/bracket.stl"/></geometry>
+      <material name="printed_blue"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="meshes/grip_main.stl"/></geometry>
+      <material name="printed_blue"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="meshes/grip_cover.stl"/></geometry>
+      <material name="printed_blue"/>
+    </visual>
+    <visual>
+      <geometry><mesh filename="meshes/trigger_lever.stl"/></geometry>
+      <material name="printed_blue"/>
+    </visual>
+
+    <!-- Collision: the grip halves and the trigger use their own mesh (simulators take its convex hull);
+         the bracket is six boxes, because its hull would cover the gripper body and the finger rail.
+         The two ear boxes are 9.5 mm shorter than the real ears, to stay clear of the hull of an open finger. -->
+    <collision>
+      <geometry><mesh filename="meshes/grip_main.stl"/></geometry>
+    </collision>
+    <collision>
+      <geometry><mesh filename="meshes/grip_cover.stl"/></geometry>
+    </collision>
+    <collision>
+      <geometry><mesh filename="meshes/trigger_lever.stl"/></geometry>
+    </collision>
+    <collision>  <!-- bracket: tongue under the motor -->
+      <origin xyz="0.00000 0.03680 0.02600"/>
+      <geometry><box size="0.0520 0.0080 0.0260"/></geometry>
+    </collision>
+    <collision>  <!-- bracket: shelf under the gripper block -->
+      <origin xyz="0.00000 0.03680 0.04475"/>
+      <geometry><box size="0.1110 0.0080 0.0115"/></geometry>
+    </collision>
+    <collision>  <!-- bracket: ear on the -x side of the gripper block -->
+      <origin xyz="-0.05340 0.00190 0.04475"/>
+      <geometry><box size="0.0042 0.0618 0.0115"/></geometry>
+    </collision>
+    <collision>  <!-- bracket: back plate, -x half -->
+      <origin xyz="-0.04100 0.00190 0.04200"/>
+      <geometry><box size="0.0206 0.0618 0.0060"/></geometry>
+    </collision>
+    <collision>  <!-- bracket: ear on the +x side of the gripper block -->
+      <origin xyz="0.05340 0.00190 0.04475"/>
+      <geometry><box size="0.0042 0.0618 0.0115"/></geometry>
+    </collision>
+    <collision>  <!-- bracket: back plate, +x half -->
+      <origin xyz="0.04100 0.00190 0.04200"/>
+      <geometry><box size="0.0206 0.0618 0.0060"/></geometry>
+    </collision>
+  </link>
+</robot>

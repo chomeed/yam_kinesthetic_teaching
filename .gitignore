@@ -1,0 +1,6 @@
+# Only the README, print/ and urdf/ are published. Everything else in this folder is working material.
+/*
+!/.gitignore
+!/README.md
+!/print/
+!/urdf/
