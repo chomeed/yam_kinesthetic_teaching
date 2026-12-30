@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Poses of your own trigger
+gripper.json
+# Downloaded by get_yam.sh; not ours to redistribute
+yam/

@@ -10,10 +10,21 @@ Version: handle v6, bracket revision d (2026-12-30).
 |---|---|
 | `print/` | The five parts as STL, already in print orientation (mm), and `PRINT_SETTINGS.md` with the slicer settings, quantities and screws |
 | `urdf/` | `yam_ultra_handle.urdf` and its meshes (metres), for simulation |
+| `software/` | Runs the trigger: calibrate it, hold it open like a spring, and read it as 0 (open) to 1 (closed) |
 
 ## Printing
 
 Follow [print/PRINT_SETTINGS.md](print/PRINT_SETTINGS.md). Print one bracket first and test-fit it on the gripper before printing the rest.
+
+## Trigger
+
+With the servo on a U2D2 and its own 5 V supply:
+
+    cd software
+    ./gripper setup    # set the open and closed poses, once
+    ./gripper hold     # springs back open; prints 0 to 1
+
+See [software/README.md](software/README.md) for the full guide.
 
 ## Simulation
 

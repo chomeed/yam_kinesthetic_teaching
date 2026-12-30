@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs gripper.py from anywhere, picking up the dialout group if this login predates it.
+here="$(dirname "$(readlink -f "$0")")"
+cmd=(uv run -q --project "$here" "$here/gripper.py" "$@")
+if ! id -nG | grep -qw dialout && id -nG "$(id -un)" | grep -qw dialout; then
+  exec sg dialout -c "$(printf '%q ' "${cmd[@]}")"
+fi
+exec "${cmd[@]}"

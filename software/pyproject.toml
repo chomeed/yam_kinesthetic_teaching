@@ -1,0 +1,13 @@
+[project]
+name = "yam-kinesthetic-teaching"
+version = "0.1.0"
+description = "Spring-loaded gripper trigger on a DYNAMIXEL XL330"
+requires-python = ">=3.10"
+dependencies = [
+    "dynamixel-sdk>=3.7",
+    "mujoco>=3.2",
+    "pyserial>=3.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
