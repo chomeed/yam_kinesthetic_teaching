@@ -2,13 +2,13 @@
 
 A 3D-printed teaching handle for the I2RT YAM Ultra arm with the linear 4310 gripper. It bolts onto the gripper so you can guide the arm by hand. Its trigger turns a DYNAMIXEL XL330-M077-T, which is read to command the gripper opening.
 
-Version: handle v6, bracket revision d (2026-12-30).
+Version: handle v6, bracket revision d (2026-12-30); case lid added 2027-01-01.
 
 ## What is here
 
 | Folder | Contents |
 |---|---|
-| `print/` | The five parts as STL, already in print orientation (mm), and `PRINT_SETTINGS.md` with the slicer settings, quantities and screws |
+| `print/` | Six STL files, already in print orientation (mm): the handle's four parts, plus a case and an optional lid for the U2D2 and its Power Hub board. `PRINT_SETTINGS.md` has the slicer settings, quantities and screws |
 | `urdf/` | `yam_ultra_handle.urdf` and its meshes (metres), for simulation |
 | `software/` | Runs the trigger: calibrate it, hold it open like a spring, and read it as 0 (open) to 1 (closed) |
 
@@ -48,3 +48,4 @@ The file loads in MuJoCo 3.8 (attached to I2RT's `yam_ultra` v2 URDF) and in New
 
 - The revision d bracket has not been test-fitted on a gripper yet.
 - The mass and inertia are estimates. The handle has not been weighed.
+- The case lid has not been test-fitted on the boards yet.
